@@ -1,0 +1,522 @@
+/* ===================================
+   GLOBAL STYLES & RESET
+   =================================== */
+
+/* Reset default margins, padding, and apply border-box for all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body default font and styles */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Header styling with border separator */
+header {
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Navigation container with full width and padding */
+nav {
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* ===================================
+   NAVIGATION BAR STYLES
+   =================================== */
+
+/* Main navigation container with flex layout */
+.nav_main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Left section: Logo placement */
+.nav_main_left {
+    display: flex;
+    align-items: center;
+}
+
+/* Logo sizing */
+.nav_logo {
+    height: 40px;
+    width: auto;
+}
+
+/* Right section: Navigation buttons */
+.nav_main_right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Dropdown container positioning */
+.nav_dropdown {
+    position: relative;
+}
+
+/* Products button styling */
+.nav_products {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    background-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Dropdown icon styling */
+.nav_products_icon svg {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    fill: currentColor;
+    vertical-align: middle;
+}
+
+/* Dropdown menu styling with smooth transitions */
+.dropdown_menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 160px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+    padding: 8px 0;
+    /* Initially hidden with opacity and visibility */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+/* Show dropdown on hover or focus */
+.nav_dropdown:hover .dropdown_menu,
+.nav_dropdown:focus-within .dropdown_menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown menu links */
+.dropdown_menu a {
+    display: block;
+    padding: 10px 16px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Hover effect for dropdown items */
+.dropdown_menu a:hover {
+    background-color: #f5f5f5;
+}
+
+/* About and Contact buttons styling */
+.nav_about,
+.nav_contact {
+    padding: 10px 20px;
+    border: none;
+    background-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for About and Products buttons */
+.nav_about:hover,
+.nav_products:hover {
+    background-color: #e0e0e0;
+}
+
+/* Contact button styling (Primary CTA) */
+.nav_contact {
+    background-color: #2B3990;
+    color: white;
+}
+
+/* Contact button hover state */
+.nav_contact:hover {
+    background-color: #1f2863;
+}
+
+/* ===================================
+   MAIN CONTENT AREA
+   =================================== */
+
+/* Two-column main layout */
+.main {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Left column flex layout */
+.left {
+    flex: 1;
+}
+
+/* Right column flex layout */
+.right {
+    flex: 1;
+}
+
+/* Main section with background image */
+main {
+    padding: 30px 24px 60px;
+    background-image: url(/assets/bg-img.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    max-width: 1000vh;
+}
+
+/* ===================================
+   BREADCRUMB NAVIGATION
+   =================================== */
+
+/* Breadcrumb container */
+.breadcrumb {
+    margin-bottom: 18px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* Breadcrumb items display */
+.breadcrumb-items {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #475569;
+    font-size: 13px;
+}
+
+/* Breadcrumb separator character */
+.breadcrumb-separator {
+    color: #94a3b8;
+}
+
+/* ===================================
+   HERO SECTION - MAIN PRODUCT SHOWCASE
+   =================================== */
+
+/* Hero section container with shadow */
+.hero-section {
+    background: transparent;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+/* Two-column grid layout for hero content */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Left and right columns styling */
+.hero-left,
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Main product image card container */
+.hero-image-card {
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 420px;
+    background-color: #fff;
+    box-shadow: 0 60px 60px rgba(16, 17, 20, 0.08);
+}
+
+/* Main product image with zoom effect support */
+.hero-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    object-fit: cover;
+    display: block;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+/* Zoom effect applied on hover */
+.hero-image.zoom {
+    transform: scale(1.2);
+}
+
+/* Thumbnail gallery row container */
+.thumbnail-row {
+    display: flex;
+    gap: 12px;
+}
+
+/* Individual thumbnail styling */
+.thumb {
+    flex: 1;
+    min-height: 72px;
+    background-color: #f8fafc;
+    border-radius: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Thumbnail images */
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Active thumbnail indicator */
+.thumb.active {
+    border: 2px solid #2B3990;
+}
+
+/* Thumbnail hover scale effect */
+.thumb:hover {
+    transform: scale(1.05);
+}
+
+/* ===================================
+   HERO CONTENT - RIGHT COLUMN
+   =================================== */
+
+/* Certification badges container */
+.hero-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Badge styling */
+.hero-badges span {
+    background-color: #f8fafc;
+    color: #0f172a;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Product title section */
+.hero-title {
+    width: 450;
+    height: 36;
+    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Main product heading */
+.hero-title h1 {
+    font-size: clamp(2rem, 2.5vw, 3rem);
+    line-height: 1.05;
+    max-width: 620px;
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 120%;
+    letter-spacing: 0px;
+    width: 570;
+    height: 201;
+    color: var(--Colors-Secondary-500-main, #111827);
+}
+
+/* Product description text */
+.hero-text {
+    color: #475569;
+    max-width: 560px;
+    font-size: 15px;
+}
+
+/* Key features list styling */
+.feature-list {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    padding-left: 0;
+    width: 270;
+    height: 184;
+}
+
+/* Individual feature list items */
+.feature-list li {
+    position: relative;
+    padding-left: 22px;
+    color: #334155;
+}
+
+/* Bullet point for each feature */
+.feature-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2563eb;
+}
+
+/* ===================================
+   PRICE AND PRODUCT INFO BOX
+   =================================== */
+
+/* Price information container */
+.price-box {
+    background: #ffffff;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 24px;
+    padding: 24px;
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* Price row section */
+.price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: auto;
+    min-width: 0;
+}
+
+/* Price label styling */
+.price-label {
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+}
+
+/* Price value display */
+.price-row strong {
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #111827;
+}
+
+/* Shipping and returns information */
+.price-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 530px;
+    align-items: center;
+    min-width: 156px;
+}
+
+/* Individual note/badge styling */
+.price-notes span {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #FEF3C7;
+    color: #92400E;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.4;
+    height: 32;
+    gap: 8px;
+}
+
+/* Certifications display section */
+.certifications {
+    color: var(--Colors-Neutral-black, #0D0D0D);
+    font-size: 13px;
+    padding: 12px 14px;
+    background: #F3F4F6;
+    border: none;
+    border-radius: 6px;
+    width: 297px;
+    height: 32px;
+    padding-top: 6px;
+    padding-right: 12px;
+    padding-bottom: 6px;
+    padding-left: 12px;
+}
+
+/* ===================================
+   CALL-TO-ACTION BUTTONS
+   =================================== */
+
+/* Action buttons container */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Base button styling (primary and secondary) */
+.btn-primary,
+.btn-secondary {
+    font-family: Inter, sans-serif;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 24px;
+    letter-spacing: -0.6%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Primary button styling (filled) */
+.btn-primary {
+    background-color: #2B3990;
+    color: #ffffff;
+}
+
+/* Button icon sizing */
+.btn-primary .nav_products_icon svg,
+.btn-secondary .nav_products_icon svg {
+    fill: currentColor;
+    width: 24px;
+    height: 18px;
+}
+
+/* Secondary button styling (outlined) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--Colors-Neutral-900, #262A2E);
+    border: 2px solid #2B3990;
+    opacity: 1;
+}
